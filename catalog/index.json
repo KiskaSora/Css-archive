@@ -95,6 +95,645 @@
       },
       "requires": [],
       "conflicts": []
+    },
+    {
+      "id": "hide-avatars",
+      "kind": "guide",
+      "category": "avatars",
+      "name": {
+        "ru": "Как скрыть аватары",
+        "en": "How to hide avatars"
+      },
+      "description": {
+        "ru": "Убираем аватар целиком или только у пользователя.",
+        "en": "Hide avatars entirely or just for user messages."
+      },
+      "css": "#chat .mesAvatarWrapper {\n    display: none !important;\n}",
+      "steps": [
+        {
+          "title": {
+            "ru": "Сначала попробуй настройку Таверны",
+            "en": "Try Tavern settings first"
+          },
+          "body": {
+            "ru": "В стандартном интерфейсе есть настройка скрытия аватаров. CSS пригодится для выборочного скрытия или особых тем.",
+            "en": "The standard UI offers avatar hiding. CSS helps with selective hiding and custom themes."
+          }
+        },
+        {
+          "title": {
+            "ru": "Скрываем контейнер",
+            "en": "Hide the wrapper"
+          },
+          "body": {
+            "ru": ".mesAvatarWrapper содержит аватар и может содержать метаданные. display: none скрывает его целиком.",
+            "en": "The wrapper contains the avatar and may contain metadata. display: none hides the entire wrapper."
+          },
+          "code": "#chat .mesAvatarWrapper {\n    display: none !important;\n}"
+        },
+        {
+          "title": {
+            "ru": "Только у пользователя",
+            "en": "User only"
+          },
+          "body": {
+            "ru": "Атрибут is_user позволяет выбрать сторону. Для бота замени true на false. Используй один подход, а не оба сразу.",
+            "en": "The is_user attribute selects a side. Replace true with false for the bot. Use one approach, not both."
+          },
+          "code": "#chat .mes[is_user=\"true\"] .mesAvatarWrapper {\n    display: none !important;\n}"
+        },
+        {
+          "title": {
+            "ru": "Проверяем тему",
+            "en": "Check your theme"
+          },
+          "body": {
+            "ru": "В темах с CSS Grid может остаться пустая колонка. Для таких тем требуется отдельная корректировка сетки. Для возврата удали код.",
+            "en": "Grid-based themes may leave an empty column; adjust their grid separately. Remove the code to revert."
+          }
+        }
+      ],
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [],
+      "requires": [],
+      "conflicts": [],
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "previewType": "avatar"
+    },
+    {
+      "id": "avatar-position",
+      "kind": "guide",
+      "category": "avatars",
+      "name": {
+        "ru": "Аватар справа или слева",
+        "en": "Move avatars left or right"
+      },
+      "description": {
+        "ru": "Переставляем аватар в стандартной flex-вёрстке сообщений.",
+        "en": "Reorder the avatar in standard flex message layout."
+      },
+      "css": "#chat .mes {\n    flex-direction: row-reverse !important;\n}",
+      "steps": [
+        {
+          "title": {
+            "ru": "Аватар справа",
+            "en": "Avatar on the right"
+          },
+          "body": {
+            "ru": "Для стандартных flex-сообщений row-reverse меняет порядок элементов. В grid-темах это не сработает.",
+            "en": "For standard flex messages, row-reverse reverses their order. Grid themes need different rules."
+          },
+          "code": "#chat .mes {\n    flex-direction: row-reverse !important;\n}"
+        },
+        {
+          "title": {
+            "ru": "Разные стороны",
+            "en": "Different sides"
+          },
+          "body": {
+            "ru": "Ограничь правило сообщениями пользователя через is_user. Для бота используй false.",
+            "en": "Target user messages with is_user. Use false for bot messages."
+          },
+          "code": "#chat .mes[is_user=\"true\"] {\n    flex-direction: row-reverse !important;\n}"
+        },
+        {
+          "title": {
+            "ru": "Возврат",
+            "en": "Revert"
+          },
+          "body": {
+            "ru": "Удали правило или замени row-reverse на row, если исходная тема использует flex.",
+            "en": "Remove the rule, or use row if the original theme uses flex."
+          }
+        }
+      ],
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [],
+      "requires": [],
+      "conflicts": [],
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "previewType": "avatar"
+    },
+    {
+      "id": "decorative-divider",
+      "kind": "builder",
+      "category": "type",
+      "name": {
+        "ru": "Декоративные разделители",
+        "en": "Decorative dividers"
+      },
+      "description": {
+        "ru": "Выбери свой символ, цвет и ширину линии.",
+        "en": "Choose a symbol, color and line width."
+      },
+      "css": "#chat .mes_text hr {\n    position: relative;\n    display: flex !important;\n    justify-content: center;\n    align-items: center;\n    width: 65% !important;\n    height: 1.5em !important;\n    margin: 1.5em auto !important;\n    border: 0 !important;\n    opacity: 1 !important;\n    color: #c69b85 !important;\n    background: linear-gradient(currentColor,currentColor) left center / 38% 1px no-repeat,\n                linear-gradient(currentColor,currentColor) right center / 38% 1px no-repeat !important;\n}\n#chat .mes_text hr::before { content: none !important; }\n#chat .mes_text hr::after {\n    content: \"✦\" !important;\n    font-size: 18px;\n    text-indent: 0;\n    line-height: 1;\n}",
+      "steps": [
+        {
+          "title": {
+            "ru": "Как пользоваться",
+            "en": "How to use"
+          },
+          "body": {
+            "ru": "В сообщении Markdown введи --- на отдельной строке. CSS изменяет созданный элемент hr. Меняй content, чтобы выбрать символ.",
+            "en": "Put --- on its own Markdown line to create an hr. The content property sets the symbol."
+          }
+        },
+        {
+          "title": {
+            "ru": "Настройка",
+            "en": "Customization"
+          },
+          "body": {
+            "ru": "Цвет задаёт color, ширину — width. Вставь готовый CSS в конец темы. Длинные символы могут перекрыть линии; лучше использовать один знак.",
+            "en": "color sets the color and width sets the length. Paste the CSS at the end of the theme. Use a short symbol to avoid overlapping the lines."
+          }
+        }
+      ],
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [],
+      "requires": [],
+      "conflicts": [],
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "builder": {
+        "template": "#chat .mes_text hr {\n    position: relative;\n    display: flex !important;\n    justify-content: center;\n    align-items: center;\n    width: {{width}}% !important;\n    height: 1.5em !important;\n    margin: 1.5em auto !important;\n    border: 0 !important;\n    opacity: 1 !important;\n    color: {{color}} !important;\n    background: linear-gradient(currentColor,currentColor) left center / 38% 1px no-repeat,\n                linear-gradient(currentColor,currentColor) right center / 38% 1px no-repeat !important;\n}\n#chat .mes_text hr::before { content: none !important; }\n#chat .mes_text hr::after {\n    content: {{symbol}} !important;\n    font-size: {{size}}px;\n    text-indent: 0;\n    line-height: 1;\n}",
+        "controls": [
+          {
+            "key": "symbol",
+            "label": {
+              "ru": "Символ",
+              "en": "Symbol"
+            },
+            "type": "text",
+            "default": "✦"
+          },
+          {
+            "key": "color",
+            "label": {
+              "ru": "Цвет",
+              "en": "Color"
+            },
+            "type": "color",
+            "default": "#c69b85"
+          },
+          {
+            "key": "width",
+            "label": {
+              "ru": "Ширина (%)",
+              "en": "Width (%)"
+            },
+            "type": "number",
+            "default": 65,
+            "min": 20,
+            "max": 100,
+            "step": 1
+          },
+          {
+            "key": "size",
+            "label": {
+              "ru": "Размер символа",
+              "en": "Symbol size"
+            },
+            "type": "number",
+            "default": 18,
+            "min": 10,
+            "max": 32,
+            "step": 1
+          }
+        ],
+        "preview": "divider"
+      }
+    },
+    {
+      "id": "symbol-top-bar",
+      "kind": "builder",
+      "category": "top",
+      "name": {
+        "ru": "Топ-бар из символов",
+        "en": "Unicode top bar"
+      },
+      "description": {
+        "ru": "Замени стандартные иконки на собственные символы.",
+        "en": "Replace standard icons with your own symbols."
+      },
+      "css": "#top-settings-holder #leftNavDrawerIcon::before {\n    content: \"✦\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder #API-status-top::before {\n    content: \"⚡\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-font::before {\n    content: \"Aa\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder #WIDrawerIcon::before {\n    content: \"❦\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-user-cog::before {\n    content: \"☾\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-panorama::before {\n    content: \"❀\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-cubes::before {\n    content: \"✧\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-face-smile::before {\n    content: \"♡\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder #rightNavDrawerIcon::before {\n    content: \"♔\" !important;\n    font-family: Georgia, serif !important;\n    font-size: 23px !important;\n    color: #d6b8a3 !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}",
+      "steps": [
+        {
+          "title": {
+            "ru": "Символы вместо иконок",
+            "en": "Symbols instead of icons"
+          },
+          "body": {
+            "ru": "Введи любой короткий символ Unicode. content заменяет содержимое ::before; font-family переключает шрифт с Font Awesome. Если тема добавляет другие псевдоэлементы, их потребуется настроить отдельно.",
+            "en": "Enter a short Unicode symbol. content replaces ::before; font-family switches away from Font Awesome. Themes with extra pseudo-elements may need additional changes."
+          }
+        },
+        {
+          "title": {
+            "ru": "Статус API",
+            "en": "API status"
+          },
+          "body": {
+            "ru": "У кнопки API есть состояние подключения. Единый цвет может скрыть привычную индикацию; при необходимости убери строку color именно из правила API.",
+            "en": "The API button indicates connection state. A fixed color can hide that indication; remove its color declaration if needed."
+          }
+        }
+      ],
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [],
+      "requires": [],
+      "conflicts": [],
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "builder": {
+        "template": "#top-settings-holder #leftNavDrawerIcon::before {\n    content: {{icon0}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder #API-status-top::before {\n    content: {{icon1}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-font::before {\n    content: {{icon2}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder #WIDrawerIcon::before {\n    content: {{icon3}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-user-cog::before {\n    content: {{icon4}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-panorama::before {\n    content: {{icon5}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-cubes::before {\n    content: {{icon6}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder .drawer-icon.fa-face-smile::before {\n    content: {{icon7}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}\n\n#top-settings-holder #rightNavDrawerIcon::before {\n    content: {{icon8}} !important;\n    font-family: Georgia, serif !important;\n    font-size: {{size}}px !important;\n    color: {{color}} !important;\n    background: none !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}",
+        "controls": [
+          {
+            "key": "icon0",
+            "label": {
+              "ru": "Генерация",
+              "en": "Generation"
+            },
+            "type": "text",
+            "default": "✦"
+          },
+          {
+            "key": "icon1",
+            "label": {
+              "ru": "API",
+              "en": "API"
+            },
+            "type": "text",
+            "default": "⚡"
+          },
+          {
+            "key": "icon2",
+            "label": {
+              "ru": "Текст",
+              "en": "Text"
+            },
+            "type": "text",
+            "default": "Aa"
+          },
+          {
+            "key": "icon3",
+            "label": {
+              "ru": "Мировая книга",
+              "en": "World info"
+            },
+            "type": "text",
+            "default": "❦"
+          },
+          {
+            "key": "icon4",
+            "label": {
+              "ru": "Пользователь",
+              "en": "User settings"
+            },
+            "type": "text",
+            "default": "☾"
+          },
+          {
+            "key": "icon5",
+            "label": {
+              "ru": "Фон",
+              "en": "Background"
+            },
+            "type": "text",
+            "default": "❀"
+          },
+          {
+            "key": "icon6",
+            "label": {
+              "ru": "Расширения",
+              "en": "Extensions"
+            },
+            "type": "text",
+            "default": "✧"
+          },
+          {
+            "key": "icon7",
+            "label": {
+              "ru": "Персоны",
+              "en": "Personas"
+            },
+            "type": "text",
+            "default": "♡"
+          },
+          {
+            "key": "icon8",
+            "label": {
+              "ru": "Персонажи",
+              "en": "Characters"
+            },
+            "type": "text",
+            "default": "♔"
+          },
+          {
+            "key": "color",
+            "label": {
+              "ru": "Цвет",
+              "en": "Color"
+            },
+            "type": "color",
+            "default": "#d6b8a3"
+          },
+          {
+            "key": "size",
+            "label": {
+              "ru": "Размер (px)",
+              "en": "Size (px)"
+            },
+            "type": "number",
+            "default": 23,
+            "min": 12,
+            "max": 32,
+            "step": 1
+          }
+        ],
+        "preview": "top"
+      }
+    },
+    {
+      "id": "image-top-bar",
+      "kind": "builder",
+      "category": "top",
+      "name": {
+        "ru": "Свои PNG-иконки топ-бара",
+        "en": "Image top bar"
+      },
+      "description": {
+        "ru": "Вставь прямую ссылку на свою картинку и выбери кнопку.",
+        "en": "Use a direct image URL and choose a button."
+      },
+      "css": "#top-settings-holder #leftNavDrawerIcon::before {\n    content: \"\" !important;\n    display: inline-block !important;\n    width: 28px !important;\n    height: 28px !important;\n    background: url(\"\") center / contain no-repeat !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}",
+      "steps": [
+        {
+          "title": {
+            "ru": "Подготовь PNG или WebP",
+            "en": "Prepare a PNG or WebP"
+          },
+          "body": {
+            "ru": "Используй прозрачный фон. Загрузи изображение в публичный репозиторий, открой Raw и скопируй HTTPS-ссылку на сам файл. Не используй адрес страницы blob.",
+            "en": "Use a transparent background. Upload to a public repository, open Raw and copy the direct HTTPS file URL, not a blob page."
+          }
+        },
+        {
+          "title": {
+            "ru": "Меняем кнопку",
+            "en": "Replace a button"
+          },
+          "body": {
+            "ru": "Выбери кнопку и размер. background: contain сохраняет пропорции изображения, mask: none убирает старую маску. Повтори для других кнопок.",
+            "en": "Choose the button and size. contain preserves aspect ratio; mask: none removes the old mask. Repeat for other buttons."
+          }
+        },
+        {
+          "title": {
+            "ru": "Внешние ссылки",
+            "en": "External links"
+          },
+          "body": {
+            "ru": "Картинка загружается с указанного сервера. Используй доверенный хостинг; приватные файлы могут не отображаться.",
+            "en": "The image loads from its host. Use a trusted host; private files may not display."
+          }
+        }
+      ],
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [],
+      "requires": [],
+      "conflicts": [],
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "builder": {
+        "template": "#top-settings-holder {{button}}::before {\n    content: \"\" !important;\n    display: inline-block !important;\n    width: {{size}}px !important;\n    height: {{size}}px !important;\n    background: url({{url}}) center / contain no-repeat !important;\n    -webkit-mask: none !important;\n    mask: none !important;\n}",
+        "controls": [
+          {
+            "key": "button",
+            "label": {
+              "ru": "Кнопка",
+              "en": "Button"
+            },
+            "type": "select",
+            "default": "#leftNavDrawerIcon",
+            "options": [
+              {
+                "value": "#leftNavDrawerIcon",
+                "label": {
+                  "ru": "Генерация",
+                  "en": "Generation"
+                }
+              },
+              {
+                "value": "#API-status-top",
+                "label": {
+                  "ru": "API",
+                  "en": "API"
+                }
+              },
+              {
+                "value": ".drawer-icon.fa-font",
+                "label": {
+                  "ru": "Текст",
+                  "en": "Text"
+                }
+              },
+              {
+                "value": "#WIDrawerIcon",
+                "label": {
+                  "ru": "Мировая книга",
+                  "en": "World info"
+                }
+              },
+              {
+                "value": ".drawer-icon.fa-user-cog",
+                "label": {
+                  "ru": "Пользователь",
+                  "en": "User settings"
+                }
+              },
+              {
+                "value": ".drawer-icon.fa-panorama",
+                "label": {
+                  "ru": "Фон",
+                  "en": "Background"
+                }
+              },
+              {
+                "value": ".drawer-icon.fa-cubes",
+                "label": {
+                  "ru": "Расширения",
+                  "en": "Extensions"
+                }
+              },
+              {
+                "value": ".drawer-icon.fa-face-smile",
+                "label": {
+                  "ru": "Персоны",
+                  "en": "Personas"
+                }
+              },
+              {
+                "value": "#rightNavDrawerIcon",
+                "label": {
+                  "ru": "Персонажи",
+                  "en": "Characters"
+                }
+              }
+            ]
+          },
+          {
+            "key": "url",
+            "label": {
+              "ru": "Прямая HTTPS-ссылка",
+              "en": "Direct HTTPS URL"
+            },
+            "type": "url",
+            "default": ""
+          },
+          {
+            "key": "size",
+            "label": {
+              "ru": "Размер (px)",
+              "en": "Size (px)"
+            },
+            "type": "number",
+            "default": 28,
+            "min": 16,
+            "max": 48,
+            "step": 1
+          }
+        ],
+        "preview": "image-icon"
+      }
+    },
+    {
+      "id": "glass-messages",
+      "kind": "builder",
+      "category": "chat",
+      "name": {
+        "ru": "Прозрачность сообщений",
+        "en": "Message transparency"
+      },
+      "description": {
+        "ru": "Меняй прозрачность фона, не затрагивая текст.",
+        "en": "Change background transparency without fading text."
+      },
+      "css": "#chat .mes[is_user=\"false\"] {\n    background-color: color-mix(in srgb, var(--SmartThemeBotMesBlurTintColor) 65%, transparent) !important;\n    backdrop-filter: blur(5px);\n}\n#chat .mes[is_user=\"true\"] {\n    background-color: color-mix(in srgb, var(--SmartThemeUserMesBlurTintColor) 65%, transparent) !important;\n    backdrop-filter: blur(5px);\n}",
+      "steps": [
+        {
+          "title": {
+            "ru": "Почему не opacity",
+            "en": "Why not opacity"
+          },
+          "body": {
+            "ru": "opacity делает прозрачным весь элемент, включая текст. color-mix смешивает только цвет фона с прозрачным.",
+            "en": "opacity fades the whole element, including text. color-mix blends only the background color with transparency."
+          }
+        },
+        {
+          "title": {
+            "ru": "Если фон не меняется",
+            "en": "If nothing changes"
+          },
+          "body": {
+            "ru": "Тема может задавать непрозрачный фон .mes_text или background-image. Тогда потребуется изменить именно этот слой. Размытие зависит от браузера и фона.",
+            "en": "A theme may set an opaque .mes_text or background-image. Adjust that layer instead. Blur depends on the browser and backdrop."
+          }
+        }
+      ],
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [],
+      "requires": [],
+      "conflicts": [],
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "builder": {
+        "template": "#chat .mes[is_user=\"false\"] {\n    background-color: color-mix(in srgb, var(--SmartThemeBotMesBlurTintColor) {{opacity}}%, transparent) !important;\n    backdrop-filter: blur({{blur}}px);\n}\n#chat .mes[is_user=\"true\"] {\n    background-color: color-mix(in srgb, var(--SmartThemeUserMesBlurTintColor) {{opacity}}%, transparent) !important;\n    backdrop-filter: blur({{blur}}px);\n}",
+        "controls": [
+          {
+            "key": "opacity",
+            "label": {
+              "ru": "Непрозрачность (%)",
+              "en": "Opacity (%)"
+            },
+            "type": "number",
+            "default": 65,
+            "min": 0,
+            "max": 100,
+            "step": 1
+          },
+          {
+            "key": "blur",
+            "label": {
+              "ru": "Размытие (px)",
+              "en": "Blur (px)"
+            },
+            "type": "number",
+            "default": 5,
+            "min": 0,
+            "max": 20,
+            "step": 1
+          }
+        ],
+        "preview": "glass"
+      }
     }
   ]
 }
