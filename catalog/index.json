@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "author": "KiskaSora",
+  "items": [
+    {
+      "id": "image-alignment",
+      "name": {
+        "ru": "Центрирование изображений",
+        "en": "Image Alignment Fix"
+      },
+      "description": {
+        "ru": "Убирает красную строку у абзацев с картинками и центрирует изображения внутри сообщений.",
+        "en": "Removes first-line indentation from image paragraphs and centers inline message images."
+      },
+      "category": "images",
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [
+        "inline image",
+        "text-indent",
+        "Folio Temple"
+      ],
+      "css": "#chat .mes .mes_text p:has(img) {\n    text-indent: 0 !important;\n}\n\n#chat .mes .mes_text img {\n    display: block !important;\n    margin-inline: auto !important;\n    max-width: 100% !important;\n    height: auto !important;\n}",
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "requires": [],
+      "conflicts": []
+    },
+    {
+      "id": "paragraph-indent",
+      "name": {
+        "ru": "Книжные абзацы",
+        "en": "Book Paragraphs"
+      },
+      "description": {
+        "ru": "Добавляет красную строку к текстовым абзацам, исключая абзацы с изображениями.",
+        "en": "Adds first-line indentation to text paragraphs, excluding paragraphs with images."
+      },
+      "category": "type",
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [
+        "typography",
+        "text-indent"
+      ],
+      "css": "#chat .mes .mes_text p:not(:has(img)) {\n    text-indent: 1.2em;\n    margin-block: 0 0.8em;\n}",
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "requires": [],
+      "conflicts": []
+    },
+    {
+      "id": "reduced-motion",
+      "name": {
+        "ru": "Спокойный интерфейс",
+        "en": "Reduced Motion"
+      },
+      "description": {
+        "ru": "Отключает анимации интерфейса для пользователей с включённым системным уменьшением движения.",
+        "en": "Reduces UI motion for users with the system reduced-motion preference."
+      },
+      "category": "interface",
+      "devices": [
+        "mobile",
+        "desktop"
+      ],
+      "version": "1.0.0",
+      "status": "draft",
+      "updated": "2026-12-23",
+      "tags": [
+        "accessibility",
+        "motion"
+      ],
+      "css": "@media (prefers-reduced-motion: reduce) {\n    #chat *, #top-bar *, #send_form * {\n        animation-duration: 0.01ms !important;\n        transition-duration: 0.01ms !important;\n        scroll-behavior: auto !important;\n    }\n}",
+      "previews": {
+        "cover": "",
+        "before": "",
+        "after": ""
+      },
+      "requires": [],
+      "conflicts": []
+    }
+  ]
+}
